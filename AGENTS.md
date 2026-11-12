@@ -15,7 +15,7 @@
 跨机器多会话的任务态唯一活落点：GitHub 私有仓 `hello-wangjj/agent-board` 的 issue（会话内派活给子 agent 用 TodoWrite，不进板）。会话开工扫板：`gh issue list -R hello-wangjj/agent-board`，并把要动的代码仓 `git pull --rebase`。
 
 - **立单判据**（客观）：需要跨会话交接、或别的会话依赖它 → 立单；本会话能干完且无人接手 → 不立。
-- **遗留挂账**：发现「真实存在但还不可立单」的遗留（缺背景 / 待拍板 / 状态未核实）→ 当场写板仓 `docs/reports/ledger.md`（条目带 `[项目]`），日记只留一行指针；口径见 README「挂账区」节（唯一权威）。
+- **遗留挂账**：发现「真实存在但还不可立单」的遗留（缺背景 / 待拍板 / 状态未核实）→ 当场写板仓 `docs/reports/ledger.md`（条目带 `[项目]`），日记只留一行指针；口径见 README「挂账区」节（唯一权威）。**技术债/工程挂账项留在项目内台账，不进本板**（仅跨会话处理时以任务态进 issue）。
 - **生命周期**：立单（标题=`[项目]` 一句话，正文=背景+验收标准+涉及路径）→ 认领 `gh issue edit N --add-assignee @me`（原子，两机同时认领后到报错）→ 进展写 `gh issue comment` → 验收 `gh issue close`。完整口径见 agent-board 仓 README（唯一权威）。
 - **分工**：日记只留 `#N` 指针，不重复任务态；代码同步走各代码仓自己的远端；skill-hub 等公开仓不含敏感信息，敏感单只进本板。
 
