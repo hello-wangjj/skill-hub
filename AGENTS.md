@@ -10,6 +10,14 @@
 
 涉及历史裁决、上游同步结论、实测数字时，先 `grep -n "<关键词>"` 翻更早的日记再动手——这里的结论大多是「验过的」，不是「猜的」。
 
+## 跨会话任务板（agent-board）
+
+跨机器多会话的任务态唯一活落点：GitHub 私有仓 `hello-wangjj/agent-board` 的 issue（会话内派活给子 agent 用 TodoWrite，不进板）。会话开工扫板：`gh issue list -R hello-wangjj/agent-board`，并把要动的代码仓 `git pull --rebase`。
+
+- **立单判据**（客观）：需要跨会话交接、或别的会话依赖它 → 立单；本会话能干完且无人接手 → 不立。
+- **生命周期**：立单（标题=`[项目]` 一句话，正文=背景+验收标准+涉及路径）→ 认领 `gh issue edit N --add-assignee @me`（原子，两机同时认领后到报错）→ 进展写 `gh issue comment` → 验收 `gh issue close`。完整口径见 agent-board 仓 README（唯一权威）。
+- **分工**：日记只留 `#N` 指针，不重复任务态；代码同步走各代码仓自己的远端；skill-hub 等公开仓不含敏感信息，敏感单只进本板。
+
 ## 本仓定位
 
 - skill-hub 是 **5 个技能的上游源仓**：`customize-patent-disclosure-skill` / `doc-to-podcast` / `paper-analyzer` / `silent-failure-audit` / `task-handoff`。
