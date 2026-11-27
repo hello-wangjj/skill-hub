@@ -2,6 +2,13 @@
 
 技能版本记录（倒序）。升级技能时在 frontmatter `version` 与此处同步登记；报告模板 0.6 的"技能版本"行取 frontmatter 值。
 
+## v2.4.0 (2026-11-27)
+
+- 第 6 章由"PaddlePaddle 代码实现"改为"参考实现"：新增 8.1 框架判定——核心机制不需要深度学习框架的（信号处理、滤波与关联、几何、优化求解、指标评测、定理数值验证）用 numpy/scipy 直接实现且不 import torch，只有核心是神经网络时才用 PyTorch 2.x，杜绝为凑框架硬搭 `nn.Module`
+- 实现框架统一为 PyTorch 2.x（`torch.nn` / `torch.optim` / `torch.utils.data`）；原实现为 TensorFlow / JAX / Paddle 时按同规则重写，框架特有语义差异需在报告里点明
+- 用户显式指定框架时按用户指定实现，不擅自替换
+- 同步更新报告模板第 6 章（6.1 框架选择与实现范围）、evals 期望输出与自检清单
+
 ## v2.3.1 (2026-09-11)
 
 - 文献核对链路补全：websearch MCP 增 `fetch_url`（打开具体页面取正文 markdown，分页续读；JSON/纯文本直返；PDF 只报提示）；「打开并核对后才能写入报告」现可全程走本机 MCP，内网地址拒绝为预期行为
