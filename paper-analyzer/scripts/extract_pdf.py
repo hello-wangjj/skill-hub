@@ -4,7 +4,7 @@ PDF文本提取工具 - PaddleOCR AI Studio API
 用于从PDF文件中提取文本内容，保留章节结构、公式、表格和图片。
 支持：本地PDF文件、arXiv URL、HTTP文件链接
 
-引擎：PaddleOCR-VL-1.6 jobs HTTP API，依赖 requests
+引擎：PaddleOCR-VL-1.8 jobs HTTP API，依赖 requests
 
 依赖：
   requests。推荐 uv 运行：uv run --with requests python extract_pdf.py <参数>
@@ -25,7 +25,7 @@ import requests
 
 POCR_JOB_URL = "https://paddleocr.aistudio-app.com/api/v2/ocr/jobs"
 POCR_TOKEN = os.environ.get("PADDLEOCR_TOKEN", "")
-POCR_MODEL = "PaddleOCR-VL-1.6"
+POCR_MODEL = "PaddleOCR-VL-1.8"
 
 DEFAULT_POLL_INTERVAL = 5  # 秒
 DEFAULT_TIMEOUT = 600  # 10分钟总超时

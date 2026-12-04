@@ -2,6 +2,11 @@
 
 技能版本记录（倒序）。升级技能时在 frontmatter `version` 与此处同步登记；报告模板 0.6 的"技能版本"行取 frontmatter 值。
 
+## v2.5.0 (2026-12-04)
+
+- PaddleOCR 引擎升级 PaddleOCR-VL-1.8（官方 2026-12-03 发布）：仅换 `extract_pdf.py` 的 `POCR_MODEL` 常量，jobs API 的提交/轮询/结果字段（`layoutParsingResults`、`extractProgress`、`resultUrl.jsonUrl`）与请求参数（`optionalPayload` 三项开关）均未变
+- 版本号不开放配置：模型名硬编码在脚本内，升级即改一行，避免 `PADDLEOCR_MODEL` 之类的残留配置把解析悄悄降级到旧模型
+
 ## v2.4.0 (2026-11-27)
 
 - 第 6 章由"PaddlePaddle 代码实现"改为"参考实现"：新增 8.1 框架判定——核心机制不需要深度学习框架的（信号处理、滤波与关联、几何、优化求解、指标评测、定理数值验证）用 numpy/scipy 直接实现且不 import torch，只有核心是神经网络时才用 PyTorch 2.x，杜绝为凑框架硬搭 `nn.Module`
